@@ -1,6 +1,6 @@
 {
   "name": "valokaari",
-  "version": "1.204",
+  "version": "1.3-dev",
   "slug": "valokaari",
   "init": "false",
   "homeassistant_api": "true",
