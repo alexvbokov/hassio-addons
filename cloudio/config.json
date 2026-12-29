@@ -1,24 +1,30 @@
 {
   "name": "cloud_io",
-  "version": "1.401-dev",
+  "version": "1.402-dev",
   "slug": "cloud_io",
   "hassio_role": "default",
   "init": "false",
   "homeassistant_api": "true",
   "hassio_api": "true",
   "hassio_role": "default",
-  "description": "cloud.io help access your HomeAssistant from world (с) Alex Bokov",
+  "description": "cloud.io access your HomeAssistant from world (с) Alex Bokov",
   "arch": ["armhf", "armv7", "aarch64", "amd64", "i386"],
   "startup": "application",
   "boot": "auto",
   "options": { 
   	"client_id": 23456,
     "client_ssh": false,
-    "router_webui": false
+    "router_webui": false,
+    "custom_host_enabled": false,
+    "custom_host_ip": "192.168.1.1",
+    "custom_host_port": 80
 	},
   "schema": { 
   	"client_id": "int",
     "client_ssh": "bool",
-    "router_webui": "bool"
+    "router_webui": "bool",
+    "custom_host_enabled": "bool",
+    "custom_host_ip": "str",
+    "custom_host_port": "port"
 	}
 }
