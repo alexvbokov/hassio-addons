@@ -1,6 +1,6 @@
 #!/usr/bin/with-contenv bashio
 
-echo "cloud_io (c) Alex Bokov 2022-2024"
+echo "cloud_io (c) Alex Bokov 2022-2026"
 
 # Generate key
 KEY_PATH=/data/ssh_keys
@@ -19,9 +19,15 @@ cat "${KEY_PATH}/autossh_ed25519.pub"
 echo "[INFO] json config is:"
 cat /data/options.json 
 
+
 client_id=$(jq -r ".client_id" /data/options.json)
 client_ssh=$(jq -r ".client_ssh" /data/options.json)
 router_webui=$(jq -r ".router_webui" /data/options.json)
+
+custom_host_enabled=$(jq -r ".custom_host_enabled" /data/options.json)
+custom_host_ip=$(jq -r ".custom_host_ip" /data/options.json)
+custom_host_port=$(jq -r ".custom_host_port" /data/options.json)
+
 
 curl -s -X GET -H "Authorization: Bearer ${SUPERVISOR_TOKEN}" -H "Content-Type: application/json" http://supervisor/network/info > /data/networkinfo
 hassio_ip=$( jq -r ".data.interfaces[] | .ipv4.address[]" /data/networkinfo | awk -F/ '{print $1}' )
@@ -58,6 +64,14 @@ do
 		router_webui_control_port=$((client_id+4))
 		router_webui_monitor_port=$((control_port+5))
 		command_args="-M ${router_webui_monitor_port} -R 0.0.0.0:${router_webui_control_port}:${router_ip}:80 -N -q -o ServerAliveInterval=5 -o ServerAliveCountMax=1 ${cloud_username}@${cloud_hostname} -p ${cloud_ssh_port} -i ${KEY_PATH}/autossh_ed25519"
+		echo "[INFO] command args: ${command_args}"
+		/usr/bin/autossh ${command_args} &
+	fi
+
+	if [ "$custom_host_enabled" = true ]; then
+		custom_host_control_port=$((client_id+6))
+		custom_host_monitor_port=$((control_port+7))
+		command_args="-M ${custom_host_monitor_port} -R 0.0.0.0:${custom_host_control_port}:${custom_host_ip}:${custom_host_port} -N -q -o ServerAliveInterval=5 -o ServerAliveCountMax=1 ${cloud_username}@${cloud_hostname} -p ${cloud_ssh_port} -i ${KEY_PATH}/autossh_ed25519"
 		echo "[INFO] command args: ${command_args}"
 		/usr/bin/autossh ${command_args} &
 	fi
