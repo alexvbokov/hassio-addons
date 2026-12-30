@@ -352,13 +352,13 @@ def check_house():
 				average_temp = round(average_temp, 1) if average_temp is not None else None
 				print(timestamp() + " house_target_temp for tomorrow morning: %s + %s = %s" % ( tomorrows_temp(), round(house_delta_temp,1), house_target_temp ) + ", " + tomorrows_state(), flush=True)
 
-			evening_target_temp = tomorrows_temp() if hour() * 60 + minute() >= config["nightstart_minutes"] else todays_temp()
-			if house_temp < evening_target_temp + house_delta_temp and ( house_temp < config["max_temp"] or family_is_home is False ):
+# 			evening_target_temp = tomorrows_temp() if hour() * 60 + minute() >= config["nightstart_minutes"] else todays_temp()
+			if house_temp < house_target_temp and ( house_temp < config["max_temp"] or family_is_home is False ):	# evening_target_temp + house_delta_temp
 				if house_heater_on is False:
 					print( timestamp() + " house temp: %s °C" % house_temp, flush=True )
 					print( timestamp() + " switching " + config["house_heating"] + " to on", flush=True )
 				house_heater_on = True
-			if house_temp > evening_target_temp + house_delta_temp + 0.5 or ( house_temp > config["max_temp"] and family_is_home ):
+			if house_temp > house_target_temp or ( house_temp > config["max_temp"] and family_is_home ):			# evening_target_temp + house_delta_temp + 0.5
 				if house_heater_on is True:
 					print( timestamp() + " house temp: %s °C" % house_temp, flush=True )
 					print( timestamp() + " switching " + config["house_heating"] + " to off", flush=True )
